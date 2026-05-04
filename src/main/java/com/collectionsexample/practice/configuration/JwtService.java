@@ -27,7 +27,8 @@ public class JwtService {
                 .setSubject(email)
                 .setExpiration(new Date(System.currentTimeMillis() + expiration))
                 .setIssuedAt(new Date())
-                .signWith(SignatureAlgorithm.HS256, security)
+//                .signWith(SignatureAlgorithm.HS256, security)
+                .signWith(Keys.hmacShaKeyFor(Decoders.BASE64.decode(security)), SignatureAlgorithm.HS256)
                 .compact();
     }
 
