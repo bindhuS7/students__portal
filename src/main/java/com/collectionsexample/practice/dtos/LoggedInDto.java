@@ -12,4 +12,5 @@ public class LoggedInDto {
     private UUID user_id;
     private String user_name;
     private String email;
+    private String jwtToken;
 }

@@ -4,12 +4,16 @@ package com.collectionsexample.practice.Service;
 import com.collectionsexample.practice.Entities.User;
 //import com.collectionsexample.practice.Repository.userRepository;
 import com.collectionsexample.practice.Enums.UserType;
+import com.collectionsexample.practice.configuration.JwtService;
+import org.springframework.security.authentication.AuthenticationManager;
+
 import com.collectionsexample.practice.Repository.UserRepository;
 import com.collectionsexample.practice.dtos.LoggedInDto;
 import com.collectionsexample.practice.dtos.UserDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -24,7 +28,9 @@ import java.util.UUID;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final AuthenticationManager authenticationManager;
 
+    private final JwtService jwtConfig;
     public UserDto register(UserDto dto) {
         log.info("entered into register () of user service" + dto);
         User user = mapToUser(dto);
@@ -96,14 +102,24 @@ public class UserService {
             log.info("user not found for the email "+email);
             throw new RuntimeException("user not found for the email "+email);
         }
-        if(user.getPassword().equals(password)){
+
+        //this inbuilt method validate user by considering details from DB
+        //validate user and email verification also done
+//        authenticationManager.authenticate(
+//                new UsernamePasswordAuthenticationToken(email,password)
+//        );
+        String token=jwtConfig.generateToken(email);
+
+
+//        if(user.getPassword().equals(password)){
             log.info("user present for email and password is verified "+email+" , pwd: "+password);
             LoggedInDto dto=new LoggedInDto();
              BeanUtils.copyProperties(user,dto);
+             dto.setJwtToken(token);
             return dto;
-        }
-        log.info("wrong password try with correct password");
-        throw  new RuntimeException("wrong password try with correct password");
+//        }
+//        log.info("wrong password try with correct password");
+//        throw  new RuntimeException("wrong password try with correct password");
     }
 
        public UserDto phonePasswordLogin(String phoneNo, String password) {

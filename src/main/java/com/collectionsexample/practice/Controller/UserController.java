@@ -1,7 +1,7 @@
 package com.collectionsexample.practice.Controller;
 
 
-//import com.collectionsexample.practice.Service.EmailService;
+import com.collectionsexample.practice.Service.EmailService;
 //import com.collectionsexample.practice.Service.OtpService;
 import com.collectionsexample.practice.Service.UserService;
 import com.collectionsexample.practice.dtos.LoggedInDto;
@@ -22,7 +22,7 @@ public class UserController {
 
     private final UserService userService;
 //    private final OtpService otpService;
-//    private final EmailService emailService;
+    private final EmailService emailService;
 
    @PostMapping("/register")
     public UserDto register(@RequestBody UserDto dto){
@@ -69,15 +69,15 @@ public class UserController {
         log.info("entered into setPassword() of user controller");
         return userService.setPassword(phone_no,password);
     }
-//    @PostMapping("/email/otp")
-//    public String emailOtp(@RequestParam String email) throws MessagingException {
-//        log.info("entered into emailOtp() of user controller");
-//        return emailService.sentOtp(email);
-//    }
-//    @PostMapping("/email/verify/otp")
-//    public String emailOtpVerification(@RequestParam String email,@RequestParam String otp){
-//        log.info("entered into verifemailOtpVerificationyOtp() of user controller");
-//        return emailService.verifyOtp(email,otp);
-//    }
+    @PostMapping("/email/otp")
+    public String emailOtp(@RequestParam String email) throws MessagingException {
+        log.info("entered into emailOtp() of user controller");
+        return emailService.sentOtp(email);
+    }
+    @PostMapping("/email/verify/otp")
+    public String emailOtpVerification(@RequestParam String email,@RequestParam String otp){
+        log.info("entered into verifemailOtpVerificationyOtp() of user controller");
+        return emailService.verifyOtp(email,otp);
+    }
 }
 
