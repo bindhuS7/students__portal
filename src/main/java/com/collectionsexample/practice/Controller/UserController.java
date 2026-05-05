@@ -2,7 +2,6 @@ package com.collectionsexample.practice.Controller;
 
 
 import com.collectionsexample.practice.Service.EmailService;
-//import com.collectionsexample.practice.Service.OtpService;
 import com.collectionsexample.practice.Service.UserService;
 import com.collectionsexample.practice.dtos.LoggedInDto;
 import com.collectionsexample.practice.dtos.UserDto;

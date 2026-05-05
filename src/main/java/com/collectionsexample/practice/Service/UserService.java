@@ -102,15 +102,12 @@ public class UserService {
             log.info("user not found for the email "+email);
             throw new RuntimeException("user not found for the email "+email);
         }
-
         //this inbuilt method validate user by considering details from DB
         //validate user and email verification also done
 //        authenticationManager.authenticate(
 //                new UsernamePasswordAuthenticationToken(email,password)
 //        );
         String token=jwtConfig.generateToken(email);
-
-
 //        if(user.getPassword().equals(password)){
             log.info("user present for email and password is verified "+email+" , pwd: "+password);
             LoggedInDto dto=new LoggedInDto();
